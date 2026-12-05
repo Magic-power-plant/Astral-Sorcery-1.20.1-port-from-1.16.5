@@ -39,3 +39,7 @@ crash-reports/
 # Python bytecode from tools/porting/*.py
 __pycache__/
 *.pyc
+/docs/
+/external/
+/reference/
+/tools/
