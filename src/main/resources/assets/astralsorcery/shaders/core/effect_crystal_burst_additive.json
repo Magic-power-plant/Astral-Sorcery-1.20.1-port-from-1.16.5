@@ -2,12 +2,12 @@
   "blend": {
     "func": "add",
     "srcrgb": "srcalpha",
-    "dstrgb": "1-srcalpha",
+    "dstrgb": "1",
     "srcalpha": "1",
     "dstalpha": "1-srcalpha"
   },
   "vertex": "astralsorcery:effect_procedural",
-  "fragment": "astralsorcery:effect_crystal_burst_effect_3_buffered",
+  "fragment": "astralsorcery:effect_crystal_burst",
   "samplers": [],
   "attributes": [
     "Position",

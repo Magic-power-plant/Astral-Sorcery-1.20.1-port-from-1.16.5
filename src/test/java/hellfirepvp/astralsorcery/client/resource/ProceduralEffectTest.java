@@ -49,6 +49,20 @@ class ProceduralEffectTest {
     }
 
     @Test
+    void crystalBurstsShareOneMaterialWithoutProfileBuffers() {
+        var bursts = new ProceduralEffect[]{ProceduralEffect.CRYSTAL_1, ProceduralEffect.CRYSTAL_2, ProceduralEffect.CRYSTAL_3};
+        for (int index = 0; index < bursts.length; index++) {
+            var burst = bursts[index];
+            assertEquals("effect_crystal_burst", burst.program);
+            assertEquals(index + 1, burst.variant);
+            assertEquals(8, burst.columns);
+            assertEquals(5, burst.rows);
+        }
+        // The loader selects the uniform-buffer shader when this resource exists.
+        assertNull(getClass().getResource("/assets/astralsorcery/shaders/include/crystal_burst_coefficients.glsl"));
+    }
+
+    @Test
     void allReferenceSheetsResolveToDistinctSamplerFreeMaterials() throws IOException {
         var seen = EnumSet.noneOf(ProceduralEffect.class);
         int frames = 0;

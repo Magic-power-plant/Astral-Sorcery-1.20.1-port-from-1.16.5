@@ -7,7 +7,7 @@
     "dstalpha": "1-srcalpha"
   },
   "vertex": "astralsorcery:effect_procedural",
-  "fragment": "astralsorcery:effect_crystal_burst_effect_1_buffered",
+  "fragment": "astralsorcery:effect_crystal_burst",
   "samplers": [],
   "attributes": [
     "Position",
