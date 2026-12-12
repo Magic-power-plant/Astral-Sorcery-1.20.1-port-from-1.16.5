@@ -58,8 +58,17 @@ class ProceduralEffectTest {
             assertEquals(8, burst.columns);
             assertEquals(5, burst.rows);
         }
-        // The loader selects the uniform-buffer shader when this resource exists.
-        assertNull(getClass().getResource("/assets/astralsorcery/shaders/include/crystal_burst_coefficients.glsl"));
+    }
+
+    @Test
+    void effectMaterialsHaveNoProfileTablesOrBufferedVariants() throws IOException {
+        try (var files = Files.walk(ASSETS.resolve("shaders"))) {
+            var obsolete = files.map(path -> path.getFileName().toString())
+                    .filter(name -> name.endsWith("_coefficients.glsl")
+                            || name.startsWith("effect_") && name.contains("_buffered"))
+                    .toList();
+            assertTrue(obsolete.isEmpty(), obsolete::toString);
+        }
     }
 
     @Test

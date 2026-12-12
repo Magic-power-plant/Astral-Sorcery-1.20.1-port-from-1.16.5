@@ -45,10 +45,7 @@ __pycache__/
 /tools/*
 !/tools/effect_curves/
 /tools/effect_curves/*
-!/tools/effect_curves/README.md
 !/tools/effect_curves/verify.py
 !/tools/effect_curves/crystal_motion.py
 !/tools/effect_curves/test_crystal_motion.py
-!/tools/effect_curves/probe.init.gradle
-!/tools/effect_curves/client_probe_crystal/
 /tools/
